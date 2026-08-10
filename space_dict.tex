@@ -27,16 +27,19 @@
 \definecolor{catD}{RGB}{20,140,130}
 \definecolor{catSS}{RGB}{120,40,160}
 
-\usepackage[style=altlist,nonumberlist,nopostdot]{glossaries}
-\makeglossaries
+\usepackage{imakeidx}
+\makeindex
 
 \usepackage[hidelinks]{hyperref}
 
+\setlength{\parindent}{0pt}
+\emergencystretch=2em
+
 \newcommand{\dictentry}[3]{%
-  \par\addvspace{3pt}%
-  \hangindent=0pt
-  \hangafter=0
-  \noindent{\color{darkblue}\large\textbf{#1}}\hspace{0.5em}{#2}\par
+  \index{#1}%
+  \par\addvspace{\baselineskip}%
+  \noindent{\color{darkblue}\normalsize\bfseries #1}\par
+  \noindent #2\par
 }
 
 \newcommand{\booktitle}{Air and Space Dictionary}
@@ -80,6 +83,7 @@
 \clearpage
 
 \chapter{Space Science}
+\enlargethispage{8pt}
 \begin{multicols}{2}
 \input{chapters/chapter5_spacescience.tex}
 \end{multicols}
@@ -87,6 +91,6 @@
 
 \backmatter
 \clearpage
-\printglossary[style=altlist,title=Index]
+\printindex
 
 \end{document}
