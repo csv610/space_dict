@@ -1,16 +1,16 @@
 # Air and Space Dictionary
 
-A comprehensive technical reference covering **1,521 entries** across five domains of aerospace science. Built with LaTeX using a two-column dictionary layout with color-coded categories and auto-generated index.
+A technical reference covering **1,544 unique entries** across five domains of aerospace science. Built with LaTeX using a two-column dictionary layout with category-colored terms and an auto-generated index.
 
 ## Contents
 
 | # | Chapter | Entries | Lines |
 |---|---------|---------|-------|
-| 1 | Aerodynamics | 412 | 452 |
-| 2 | Aerospace | 261 | 569 |
-| 3 | Rocket and Missile | 286 | 573 |
-| 4 | Drones | 301 | 307 |
-| 5 | Space Science | 261 | 528 |
+| 1 | Aerodynamics | 419 | 837 |
+| 2 | Aerospace | 264 | 527 |
+| 3 | Rocket and Missile | 294 | 587 |
+| 4 | Drones | 299 | 599 |
+| 5 | Space Science | 268 | 535 |
 
 ## Quick Start
 
@@ -23,7 +23,7 @@ A comprehensive technical reference covering **1,521 entries** across five domai
 
 ```bash
 pdflatex space_dict.tex
-makeglossaries space_dict
+makeindex space_dict
 pdflatex space_dict.tex
 pdflatex space_dict.tex
 ```
@@ -39,15 +39,15 @@ pdflatex -interaction=nonstopmode space_dict.tex
 ```
 SpaceDict/
 ├── space_dict.tex                        # Master document
-├── main.pdf                              # Compiled output (201 pages)
+├── space_dict.pdf                        # Compiled output (245 pages)
 ├── chapters/
 │   ├── chapter1_aerodynamics.tex         # 412 entries
 │   ├── chapter2_aerospace.tex            # 261 entries
 │   ├── chapter3_rocket_missile.tex       # 286 entries
 │   ├── chapter4_drones.tex               # 301 entries
 │   └── chapter5_spacescience.tex         # 261 entries
-├── dedupe.py                             # Cross-chapter deduplication tool
-└── lines.txt                             # Line count reference
+├── dedupe.py                             # Legacy deduplication helper
+└── validate_dictionary.py                # Source validation and normalization
 ```
 
 ## Adding Entries
@@ -68,12 +68,13 @@ Each entry uses the `\dictentry` command:
 | `catD` | Teal | RGB(20, 140, 130) | Drones |
 | `catSS` | Purple | RGB(120, 40, 160) | Space Science |
 
-## Deduplication
+## Validation
 
-The `dedupe.py` script resolves duplicate entries across chapters, keeping the most detailed version. To run:
+Run the validator before building. It checks entry syntax and duplicate terms; the normalization options sort chapters and apply the project’s duplicate policy.
 
 ```bash
-python3 dedupe.py
+python3 validate_dictionary.py
+python3 validate_dictionary.py --fix-duplicates --fix-order
 ```
 
 ## Requirements
