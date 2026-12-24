@@ -1,6 +1,6 @@
 % ===== DRONES TERMS =====
 
-\dictentry{2.4 GHz}{A radio-frequency band widely used for drone control, telemetry, and some video links.\par It provides a useful balance of range, data capacity, and small antenna size. Protocols such as CRSF and ELRS often use frequency hopping in this band to reduce interference.}{catD}
+\dictentry{2.4 GHz}{A radio-frequency band widely used for drone control, telemetry, and some video links.\par It provides a useful balance of range, data capacity, and small antenna size. Protocols such as ExpressLRS (ELRS) often use frequency hopping in the 2.4 GHz band to reduce interference; Crossfire/CRSF links typically operate in the 868/915 MHz band instead.}{catD}
 
 \dictentry{2-Axis Gimbal}{A camera mount that keeps footage steady by correcting the drone's pitch and roll, or forward/backward and side-to-side tilting.\par It is lighter and cheaper than a three-axis gimbal but cannot correct yaw rotation, making it suitable for simpler cameras and fixed-wing platforms.}{catD}
 
@@ -12,7 +12,7 @@
 
 \dictentry{900 MHz}{A low-frequency radio band used for long-range drone control and telemetry.\par It generally travels farther and penetrates obstacles better than 2.4 GHz, though it supports less data and needs suitable antennas and regulations for the operating region.}{catD}
 
-\dictentry{Accel Calibration}{The process of teaching a flight controller's accelerometer what level and zero acceleration should look like.\par The drone is placed in known orientations so the controller can correct sensor offsets. Poor calibration can cause drift, unstable hovering, and unreliable altitude hold.}{catD}
+\dictentry{Accel Calibration}{The process of teaching a flight controller's accelerometer how the gravity vector and level orientation should appear.\par The drone is placed in known orientations so the controller can correct sensor offsets and scale errors. Poor calibration can cause drift, unstable hovering, and unreliable altitude hold.}{catD}
 
 \dictentry{Aerial Photography}{The use of a camera on a drone to take photographs or video from the air.\par Drones provide elevated views for mapping, real estate, events, journalism, and other work, often using stabilized gimbals and high-resolution cameras.}{catD}
 
@@ -48,7 +48,7 @@
 
 \dictentry{Barometer}{A sensor that measures atmospheric pressure to estimate the drone's altitude relative to a reference point.\par It provides essential data for altitude hold mode and flight controller stabilization, but is sensitive to temperature changes and wind effects. Barometric altitude is relative rather than absolute, so it requires calibration at takeoff for accurate readings throughout the flight.}{catD}
 
-\dictentry{Battery Capacity}{The total amount of energy stored in a battery, measured in milliampere-hours (mAh) for drone applications.\par Higher capacity batteries provide longer flight times but add weight, requiring a careful balance between endurance and performance. A 5000 mAh battery, for example, can theoretically supply 5000 milliamps for one hour, though actual flight time depends on the drone's power consumption.}{catD}
+\dictentry{Battery Capacity}{The total electric charge a battery can supply, usually measured in milliampere-hours (mAh) for drone applications; total stored energy is measured in watt-hours (mAh multiplied by nominal voltage).\par Higher-capacity batteries provide longer flight times but add weight, requiring a careful balance between endurance and performance. A 5000 mAh battery can theoretically supply 5000 milliamps for one hour, though actual flight time depends on the drone's power consumption and voltage.}{catD}
 
 \dictentry{Battery Failsafe}{An automatic action triggered by the flight controller when the battery voltage or capacity drops below a predefined safety threshold.\par The failsafe typically initiates a return-to-home sequence, a controlled landing, or a warning to the pilot depending on the severity of the voltage drop. This feature prevents catastrophic power loss during flight, which could lead to an uncontrolled crash.}{catD}
 
@@ -120,7 +120,7 @@
 
 \dictentry{CRSF}{Crossfire Serial Protocol, a digital communication protocol developed by TBS for low-latency communication between the flight controller and radio transmitter.\par CRSF transmits channel data and telemetry bidirectionally with sub-millisecond latency, making it one of the fastest protocols available. It has become a de facto standard adopted by many RC system manufacturers beyond TBS.}{catD}
 
-\dictentry{Cruise Speed}{The most efficient airspeed at which a drone can fly to maximize range or endurance on a given battery charge.\par Flying significantly above or below cruise speed increases power consumption per unit of distance traveled. For fixed-wing drones, cruise speed is typically around 60-70\% of the maximum speed, while multirotors optimize cruise speed for minimal energy per distance.}{catD}
+\dictentry{Cruise Speed}{An efficient airspeed at which a drone can fly to maximize range or endurance on a given battery charge.\par Maximum-range and maximum-endurance speeds are generally different: range is optimized near the speed for best lift-to-drag ratio, while endurance is optimized for minimum power required. Flying significantly above or below the appropriate cruise speed increases energy consumption. For fixed-wing drones, cruise speed is often around 60-70\% of maximum speed, while multirotors optimize cruise speed for minimal energy per distance.}{catD}
 
 \dictentry{Cube}{A modular flight controller system, originally developed by the Pixhawk team, featuring a cube-shaped processor module that snaps into different carrier boards.\par The Cube supports multiple sensor configurations and processor options, allowing easy upgrades without replacing the entire system. It is widely used in commercial and research drones for its reliability, flexibility, and extensive software support.}{catD}
 
@@ -132,7 +132,7 @@
 
 \dictentry{Delivery Mechanism}{A system mounted on a delivery drone that enables controlled release of cargo at the designated location.\par Mechanisms range from simple servo-actuated hooks to enclosed pods with automated doors, and must ensure the payload is released safely without disturbing the drone's flight stability. The design must account for payload weight, size, and the required precision of drop-off.}{catD}
 
-\dictentry{Demag Compensation}{A firmware feature that compensates for the demagnetization effect in brushless motors caused by back EMF during commutation.\par Without compensation, the motor loses torque efficiency at certain rotor positions, leading to rough performance at low throttle. Demag compensation adjusts ESC timing to counteract this effect, resulting in smoother motor operation especially during low-RPM maneuvers.}{catD}
+\dictentry{Demag Compensation}{A firmware protection feature that reduces the risk of motor desynchronization (desync) caused by magnetic saturation or demagnetization of the motor at high current and low RPM.\par When the ESC detects a commutation anomaly, it temporarily limits motor power and modifies commutation timing so the rotor can resynchronize, improving reliability during rapid throttle changes and aggressive maneuvers.}{catD}
 
 \dictentry{Desync}{A condition where the electronic speed controller loses synchronization with the brushless motor's rotor position, causing the motor to stutter, vibrate, or stop spinning entirely.\par Desync typically occurs during rapid throttle changes, aggressive maneuvers, or when motor timing settings are incorrect. It can be mitigated by adjusting motor timing, reducing prop size, or using ESC firmware with better sync algorithms.}{catD}
 
@@ -160,7 +160,7 @@
 
 \dictentry{Drone Swarm}{A group of multiple drones operating together as a coordinated entity using shared communication and control algorithms.\par Swarms can perform tasks collectively that would be impossible for individual drones, such as large-area search, synchronized displays, or cooperative cargo transport. Swarm technology draws from biological models like bee colonies and ant formations to achieve emergent group behavior.}{catD}
 
-\dictentry{DShot}{A digital communication protocol between the flight controller and electronic speed controllers that provides faster, more precise throttle commands than analog protocols like PWM or Oneshot.\par DShot sends a fixed-length digital packet containing the throttle value and a checksum for error detection. Available in speeds from DShot150 to DShot1200, it eliminates the need for ESC calibration and provides built-in telemetry channels.}{catD}
+\dictentry{DShot}{A digital communication protocol between the flight controller and electronic speed controllers that provides faster, more precise throttle commands than analog protocols like PWM or Oneshot.\par DShot sends a fixed-length digital packet containing the throttle value and a checksum for error detection. Available in speeds from DShot150 to DShot1200, it eliminates the need for ESC calibration; bidirectional DShot and ESC telemetry add feedback such as motor RPM.}{catD}
 
 \dictentry{DSMX}{Spektrum's proprietary radio control protocol that uses frequency-hopping spread spectrum (FHSS) for reliable, interference-resistant communication.\par DSMX operates on the 2.4 GHz band and provides fast frame rates with low latency for responsive drone control. It is widely used in Spektrum transmitter and receiver ecosystems with strong interference rejection in crowded RF environments.}{catD}
 
@@ -238,7 +238,7 @@
 
 \dictentry{Geofence Action}{The specific response the drone executes when it reaches or violates its defined geofence boundary.\par Common geofence actions include hover in place, return to home, land immediately, or simply prevent further movement in the restricted direction. The appropriate action depends on the mission requirements, with return to home being the most common default for safety.}{catD}
 
-\dictentry{Ghost}{An ultra-low latency radio control link system developed by Flywoo, designed for competitive FPV racing where minimal control delay is critical.\par Ghost uses LoRa modulation on the 2.4 GHz band to achieve sub-millisecond latency while maintaining excellent range and link reliability. Its lightweight receivers and compact form factor make it popular for weight-sensitive racing drone builds.}{catD}
+\dictentry{Ghost}{An ultra-low latency radio control link system developed by ImmersionRC, designed for competitive FPV racing where minimal control delay is critical.\par Ghost uses LoRa modulation on the 2.4 GHz band to achieve sub-millisecond latency while maintaining excellent range and link reliability. Its lightweight receivers and compact form factor make it popular for weight-sensitive racing drone builds.}{catD}
 
 \dictentry{GLONASS}{The Global Navigation Satellite System operated by Russia, providing positioning data alongside GPS and other GNSS constellations.\par Many modern drone GPS modules can receive GLONASS signals simultaneously with GPS, increasing the number of visible satellites and improving positioning accuracy and reliability. Using multiple GNSS constellations provides better performance in challenging environments like urban canyons.}{catD}
 
@@ -288,7 +288,7 @@
 
 \dictentry{IP Rating}{Ingress Protection rating, a standardized classification indicating the degree of protection a drone or component provides against dust and water intrusion.\par IP ratings consist of two digits, the first for dust protection and the second for water resistance, with higher numbers indicating greater protection. An IP54 rating, for example, means limited dust ingress protection and resistance to splashing water from any direction.}{catD}
 
-\dictentry{IPX Connector}{A miniature RF connector commonly used for antenna connections on FPV video transmitters and receivers.\par IPX connectors, also known as U.FL or MHF connectors, provide a compact, snap-on connection suitable for the small form factors of drone electronics. They offer good RF performance up to several GHz but are delicate and intended for limited mating cycles during assembly.}{catD}
+\dictentry{IPX Connector}{A miniature RF connector commonly used for antenna connections on FPV video transmitters and receivers.\par IPX connectors (also called IPEX) are related to Hirose U.FL and MHF connectors, sharing a similar compact snap-on form factor suitable for the small form factors of drone electronics. They offer good RF performance up to several GHz but are delicate and intended for limited mating cycles during assembly.}{catD}
 
 \dictentry{Kakute}{A series of flight controllers manufactured by Holybro, designed primarily for racing and freestyle FPV drones.\par Kakute controllers are known for their clean layout, integrated features like current sensing and OSD, and compatibility with Betaflight firmware. The series ranges from budget-friendly F4 models to high-performance F7 and H7 variants for competitive racing applications.}{catD}
 
@@ -390,13 +390,13 @@
 
 \dictentry{Obstacle Detection}{The capability of a drone to sense obstacles in its flight path using onboard sensors such as cameras, LiDAR, ultrasonic rangefinders, or time-of-flight sensors.\par Detected obstacles trigger automatic avoidance responses like braking, hovering, or rerouting around the obstruction. Obstacle detection is critical for autonomous operations, indoor flying, and flights near structures or people.}{catD}
 
-\dictentry{Octocopter}{A multirotor drone with eight rotors that provides the maximum lift capacity and motor redundancy of any common multirotor configuration.\par An octocopter can sustain the loss of up to two motors and still maintain controlled flight, making it the safest choice for carrying expensive cinema cameras or operating over people. The eight motors distribute the load, reducing stress on individual components.}{catD}
+\dictentry{Octocopter}{A multirotor drone with eight rotors that provides the maximum lift capacity and motor redundancy of any common multirotor configuration.\par An octocopter can typically sustain the loss of one motor and still maintain controlled flight, with some configurations able to handle additional failures depending on geometry and control authority, making it a popular choice for carrying expensive cinema cameras or operating over people. The eight motors distribute the load, reducing stress on individual components.}{catD}
 
 \dictentry{Omnidirectional Antenna}{An antenna that radiates and receives radio signals equally in all directions around its axis.\par Omnidirectional antennas provide consistent coverage regardless of the drone's orientation relative to the ground station, making them ideal for control links and telemetry. They offer less range than directional antennas in any single direction but provide more reliable connectivity during dynamic flight maneuvers.}{catD}
 
 \dictentry{Oneshot}{An early high-frequency analog ESC protocol that improved throttle response over standard pulse-width modulation by using shorter pulse widths of 125--250 microseconds.\par Oneshot allowed faster motor updates and more responsive flight characteristics than conventional pulse-width modulation. It has largely been replaced by digital protocols such as DShot.}{catD}
 
-\dictentry{Operator License}{A certification required for individuals who operate drones commercially, demonstrating knowledge of aviation regulations, safety procedures, and operational competency.\par Operator licenses vary by country, with the FAA's Part 107 certificate in the US and the A2 Certificate of Competency in the EU being common examples. Licensed operators can perform commercial work such as aerial surveying, photography, and inspection.}{catD}
+\dictentry{Operator License}{A certification required for individuals who operate drones commercially, demonstrating knowledge of aviation regulations, safety procedures, and operational competency.\par Operator licenses and pilot certificates vary by country, with the FAA's Part 107 remote pilot certificate in the US and the EU's A1/A3 online test and A2 Certificate of Competency for open-category operations being common examples; more complex commercial operations may require additional operational authorization. Certificated pilots can perform commercial work such as aerial surveying, photography, and inspection.}{catD}
 
 \dictentry{Optical Flow}{A vision-based estimate of motion made by tracking how ground features move across a camera's image.\par Optical-flow sensors help a drone hold position at low altitude when GPS is unavailable or inaccurate. Their performance depends on surface texture, lighting, altitude, and the quality of the downward-facing camera.}{catD}
 
@@ -424,7 +424,7 @@
 
 \dictentry{PID Tuning}{The process of adjusting the proportional, integral, and derivative gains of the flight controller's PID algorithm to optimize flight performance.\par Proper PID tuning ensures the drone responds accurately to pilot commands without oscillating, overshooting, or feeling sluggish. Tuning can be done manually through flight testing or automatically using autotune features, with optimal values varying for each drone configuration.}{catD}
 
-\dictentry{Pitch Propeller}{A propeller specifically designed for clockwise rotation, identified by blade markings or numbering.\par In a multirotor setup, alternating motors use pitch (clockwise) and roll (counter-clockwise) propellers to cancel rotational torque. Using the wrong propeller direction on a motor causes the drone to spin uncontrollably and flip on takeoff.}{catD}
+\dictentry{Pitch Propeller}{A propeller specifically designed for clockwise rotation, identified by blade markings or numbering.\par In a multirotor setup, alternating motors use pitch (clockwise) and yaw (counter-clockwise) propellers to cancel rotational torque. Using the wrong propeller direction on a motor causes the drone to spin uncontrollably and flip on takeoff.}{catD}
 
 \dictentry{Pixhawk}{A widely used open-source flight controller hardware platform that supports ArduPilot and PX4 firmware.\par Pixhawk boards feature comprehensive sensor suites, multiple UART ports, and robust connectors for professional and research drone applications. The Pixhawk ecosystem includes various form factors and versions, from the original full-size board to mini and cube variants for different drone sizes.}{catD}
 
@@ -500,7 +500,7 @@
 
 \dictentry{Safety Switch}{A physical switch that must be activated before the drone can be armed, providing an additional layer of protection against accidental motor start.\par The safety switch is typically mounted on the drone's body and requires a deliberate press before arming is permitted. It prevents unintended motor spin-up during transport, handling, or maintenance when the transmitter might accidentally command arming.}{catD}
 
-\dictentry{SBUS}{A serial bus protocol developed by Futaba for RC receivers that transmits up to 18 channels of digital data over a single wire.\par SBUS uses inverted serial communication at 100,000 baud with 16-bit resolution per channel for precise control signal transmission. It has been widely adopted across the drone industry and is supported by most modern flight controllers.}{catD}
+\dictentry{SBUS}{A serial bus protocol developed by Futaba for RC receivers that transmits up to 18 channels of digital data over a single wire.\par SBUS uses inverted serial communication at 100,000 baud with 11-bit resolution per channel for precise control signal transmission. It has been widely adopted across the drone industry and is supported by most modern flight controllers.}{catD}
 
 \dictentry{Scientific Instrument}{A specialized sensor payload mounted on a drone for conducting scientific measurements and research, such as atmospheric sampling, radiation detection, or environmental analysis.\par These instruments are calibrated for precision and accuracy, enabling researchers to collect data at scales between ground-based measurements and satellite observations. Drone-mounted instruments provide flexibility for targeted, repeatable measurements in remote or hazardous locations.}{catD}
 
@@ -592,7 +592,7 @@
 
 \dictentry{Yagi Antenna}{A high-gain directional antenna consisting of a driven element, reflector, and one or more directors arranged along a boom.\par Yagi antennas focus radio energy in a narrow beam, providing significantly more range in the aimed direction than omnidirectional antennas. They are used for long-range FPV video reception and telemetry links where maximum gain in a known direction outweighs the need for broad coverage.}{catD}
 
-\dictentry{Yaw Propeller}{Counter-rotating propellers mounted coaxially that spin in opposite directions to cancel the rotational torque effect on the drone.\par By having pairs of propellers rotate in opposing directions, the net torque forces balance out, preventing the drone from spinning around its vertical axis. This torque cancellation is fundamental to multirotor stability and eliminates the need for a tail rotor as used on helicopters.}{catD}
+\dictentry{Yaw Propeller}{A propeller designed for counterclockwise rotation, used as the counterpart to clockwise pitch propellers on alternating motors of a multirotor.\par Pairing clockwise and counterclockwise propellers cancels the net rotational torque, preventing the drone from spinning around its vertical axis. This torque cancellation is fundamental to multirotor stability and eliminates the need for a tail rotor as used on helicopters.}{catD}
 
 \dictentry{Yaw Rate}{The rate of rotation around the drone's vertical axis, measured in degrees per second.\par Yaw rate is controlled by the pilot's yaw stick input and is stabilized by the flight controller using gyroscope feedback. High yaw rates are used for rapid heading changes in racing and freestyle flying.}{catD}
 
